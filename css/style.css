@@ -1,0 +1,850 @@
+/* ==========================================================
+   CAREPOINT HOSPITAL WEBSITE
+   MAIN CSS FILE
+   ----------------------------------------------------------
+   This file controls the design of every page.
+   Sections are grouped so the styles are easier to find.
+   ========================================================== */
+
+/* 1. GLOBAL COLOURS AND DESIGN SETTINGS */
+:root {
+    --navy: #173b46;
+    --navy-dark: #102e37;
+    --teal: #168779;
+    --teal-light: #e6f3f0;
+    --mint: #f1f7f4;
+    --cream: #fafbf8;
+    --white: #ffffff;
+    --text: #20363a;
+    --muted: #6c7c7e;
+    --border: #e1eae6;
+    --gold: #d9ad65;
+    --shadow: 0 18px 55px rgba(20, 55, 60, 0.10);
+}
+
+/* 2. RESET AND BASE ELEMENTS */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--white);
+    font-family: "DM Sans", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    margin: 0 0 16px;
+    color: var(--navy);
+    font-family: "Manrope", Arial, sans-serif;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+h1 {
+    font-size: clamp(2.7rem, 6vw, 5.2rem);
+}
+
+h2 {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+h3 {
+    font-size: 1.25rem;
+}
+
+p {
+    margin: 0 0 18px;
+    color: var(--muted);
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+/* 3. SHARED NAVIGATION */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+}
+
+.navbar {
+    max-width: 1180px;
+    min-height: 76px;
+    margin: 0 auto;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--navy);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+}
+
+.brand-symbol {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--white);
+    background: var(--teal);
+    font-size: 1.4rem;
+    font-weight: 700;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 21px;
+    color: #5b7072;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--teal);
+}
+
+.menu-toggle {
+    display: none;
+    padding: 9px 12px;
+    color: var(--navy);
+    background: var(--teal-light);
+    border: 0;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* 4. BUTTONS */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 20px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.button:hover {
+    transform: translateY(-3px);
+}
+
+.button-primary {
+    color: var(--white);
+    background: var(--teal);
+    box-shadow: 0 9px 22px rgba(22, 135, 121, 0.18);
+}
+
+.button-primary:hover {
+    background: var(--navy);
+}
+
+.button-secondary {
+    color: var(--navy);
+    background: transparent;
+    border-color: #cbdad5;
+}
+
+.button-white {
+    color: var(--teal);
+    background: var(--white);
+}
+
+/* 5. HOME PAGE HERO */
+.hero {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 76px 24px 90px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.eyebrow {
+    display: inline-block;
+    margin-bottom: 16px;
+    color: var(--teal);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+}
+
+.hero h1 span {
+    color: var(--teal);
+}
+
+.hero-content > p {
+    max-width: 560px;
+    margin: 24px 0;
+    font-size: 1.08rem;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.hero-points {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 0.86rem;
+}
+
+.hero-image-wrap {
+    position: relative;
+}
+
+.hero-image {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 30px 30px 110px 30px;
+    box-shadow: var(--shadow);
+}
+
+.image-caption {
+    position: absolute;
+    right: 18px;
+    bottom: 22px;
+    left: -22px;
+    max-width: 285px;
+    padding: 17px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-radius: 17px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.caption-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--white);
+    background: var(--teal);
+    font-size: 1.5rem;
+}
+
+.image-caption strong,
+.image-caption small {
+    display: block;
+}
+
+.image-caption small {
+    color: var(--muted);
+}
+
+/* 6. QUICK INFORMATION CARDS */
+.quick-info {
+    max-width: 1120px;
+    margin: -15px auto 0;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    position: relative;
+    z-index: 2;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 17px;
+    box-shadow: var(--shadow);
+}
+
+.info-symbol {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--teal);
+    background: var(--teal-light);
+    font-size: 1.3rem;
+}
+
+.info-card strong {
+    color: var(--navy);
+}
+
+.info-card p {
+    margin: 3px 0 0;
+    font-size: 0.82rem;
+}
+
+/* 7. REUSABLE PAGE SECTIONS */
+.section {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 85px 24px;
+}
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 30px;
+    margin-bottom: 34px;
+}
+
+.section-heading h2 {
+    max-width: 600px;
+}
+
+.text-link {
+    color: var(--teal);
+    font-weight: 800;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.service-card {
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--white);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+}
+
+.service-icon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    color: var(--teal);
+    background: var(--teal-light);
+    font-size: 1.3rem;
+}
+
+.service-card p {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+}
+
+/* 8. ABOUT PREVIEW */
+.about-preview {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    border-radius: 25px;
+}
+
+.about-copy p {
+    max-width: 520px;
+}
+
+/* 9. CALL-TO-ACTION SECTION */
+.callout {
+    max-width: none;
+    padding: 75px 24px;
+    text-align: center;
+    color: var(--white);
+    background: var(--navy-dark);
+}
+
+.callout h2 {
+    max-width: 720px;
+    margin: 0 auto 16px;
+    color: var(--white);
+}
+
+.callout p {
+    color: #c8d8d8;
+}
+
+.callout .button {
+    margin-top: 10px;
+}
+
+/* 10. INNER PAGE INTRODUCTION */
+.page-hero {
+    padding: 75px 24px 82px;
+    text-align: center;
+    background: var(--mint);
+}
+
+.page-hero h1 {
+    font-size: clamp(2.5rem, 5vw, 4.1rem);
+}
+
+.page-hero p {
+    max-width: 660px;
+    margin: 0 auto;
+    font-size: 1.04rem;
+}
+
+.content-layout {
+    max-width: 920px;
+}
+
+.content-copy h2 {
+    margin-bottom: 18px;
+}
+
+.check-list {
+    padding-left: 22px;
+    color: var(--muted);
+}
+
+.check-list li {
+    margin: 10px 0;
+}
+
+/* 11. DOCTOR PROFILE CARDS */
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.doctor-card {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+}
+
+.doctor-card img {
+    width: 100%;
+    height: 220px;
+    margin-bottom: 15px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.doctor-card h3,
+.doctor-card p {
+    margin-left: 6px;
+}
+
+/* 12. FORMS */
+.form-section {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    align-items: start;
+    gap: 55px;
+}
+
+.form-card {
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--white);
+    box-shadow: var(--shadow);
+}
+
+.form-card label {
+    display: grid;
+    gap: 7px;
+    margin: 15px 0;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.form-card input,
+.form-card select,
+.form-card textarea {
+    width: 100%;
+    padding: 13px 14px;
+    color: var(--text);
+    background: #fcfefd;
+    border: 1px solid #dce7e2;
+    border-radius: 11px;
+    outline: none;
+}
+
+.form-card input:focus,
+.form-card select:focus,
+.form-card textarea:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(22, 135, 121, 0.09);
+}
+
+.form-feedback {
+    min-height: 22px;
+    margin: 12px 0 0;
+    color: var(--teal);
+    font-size: 0.88rem;
+}
+
+.notice {
+    margin-top: 28px;
+    padding: 18px;
+    border-left: 4px solid var(--gold);
+    border-radius: 10px;
+    background: #fff8eb;
+}
+
+.notice strong {
+    color: var(--navy);
+}
+
+.notice p {
+    margin: 5px 0 0;
+    font-size: 0.88rem;
+}
+
+.muted,
+.small-note {
+    color: var(--muted);
+}
+
+.small-note {
+    margin-top: 18px;
+    font-size: 0.78rem;
+}
+
+/* 13. LOGIN PAGE */
+.login-page {
+    min-height: 68vh;
+    padding: 55px 20px;
+    display: grid;
+    place-items: center;
+    background: var(--cream);
+}
+
+.login-card {
+    width: min(100%, 440px);
+}
+
+.login-card h1 {
+    font-size: 2.6rem;
+}
+
+/* 14. DASHBOARD LAYOUT */
+.dashboard-main {
+    padding-top: 55px;
+}
+
+.dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.dashboard-heading h1 {
+    font-size: 2.8rem;
+}
+
+.dashboard-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.dashboard-stat,
+.dashboard-panel {
+    padding: 23px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    background: var(--white);
+}
+
+.dashboard-stat {
+    display: grid;
+    gap: 5px;
+}
+
+.dashboard-stat span,
+.dashboard-stat small {
+    color: var(--muted);
+}
+
+.dashboard-stat strong {
+    color: var(--teal);
+    font-family: "Manrope", sans-serif;
+    font-size: 2rem;
+}
+
+.dashboard-panels {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 17px;
+}
+
+.dashboard-panel h2 {
+    font-size: 1.45rem;
+}
+
+.action-list {
+    display: grid;
+}
+
+.action-list a {
+    padding: 13px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--teal);
+    font-weight: 700;
+}
+
+.table-scroll {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    font-size: 0.88rem;
+}
+
+th,
+td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.74rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+}
+
+.status {
+    padding: 5px 9px;
+    border-radius: 999px;
+    color: var(--teal);
+    background: var(--teal-light);
+    font-size: 0.75rem;
+}
+
+/* 15. SHARED FOOTER */
+.site-footer {
+    padding: 42px 24px;
+    color: var(--white);
+    background: var(--navy-dark);
+}
+
+.footer-inner {
+    max-width: 1132px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.site-footer .brand {
+    color: var(--white);
+}
+
+.site-footer p {
+    margin: 8px 0 0;
+    color: #c6d6d5;
+    font-size: 0.85rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 17px;
+    color: #e2ecea;
+    font-size: 0.86rem;
+}
+
+/* 16. SCROLL REVEAL ANIMATION */
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 17. TABLET RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 76px;
+        right: 0;
+        left: 0;
+        display: none;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 20px 24px;
+        background: var(--white);
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.open {
+        display: flex;
+    }
+
+    .hero,
+    .about-preview,
+    .form-section {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-image {
+        height: 390px;
+    }
+
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-panels {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 18. MOBILE RESPONSIVE DESIGN */
+@media (max-width: 600px) {
+    .navbar {
+        padding: 12px 18px;
+    }
+
+    .hero,
+    .section {
+        padding-right: 18px;
+        padding-left: 18px;
+    }
+
+    .hero {
+        padding-top: 48px;
+    }
+
+    .hero-image {
+        height: 290px;
+        border-radius: 22px 22px 75px 22px;
+    }
+
+    .image-caption {
+        left: 8px;
+    }
+
+    .quick-info {
+        grid-template-columns: 1fr;
+        margin-top: 20px;
+        padding: 0 18px;
+    }
+
+    .section-heading {
+        display: block;
+    }
+
+    .service-grid,
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dashboard-heading,
+    .footer-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-card {
+        padding: 22px;
+    }
+
+    .footer-links {
+        gap: 12px;
+    }
+}
+
+/* 19. ACCESSIBILITY: REDUCE MOTION WHEN REQUESTED */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Request | CarePoint</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main>
+        <section class="page-hero">
+            <span class="eyebrow">APPOINTMENT REQUEST</span>
+            <h1>Plan a visit with our team.</h1>
+            <p>Use this sample form to explore the appointment-request experience.</p>
+        </section>
+
+        <section class="section form-section">
+            <div class="form-intro">
+                <h2>Request an appointment</h2>
+                <p>Submitting this form does not confirm an appointment. A real hospital must review and confirm requests through a secure system.</p>
+                <div class="notice">
+                    <strong>Important</strong>
+                    <p>This demo is not monitored by a hospital. Do not enter real medical details or use it for urgent care.</p>
+                </div>
+            </div>
+
+            <form class="form-card" id="appointment-form">
+                <label>Patient name<input type="text" name="patientName" required placeholder="Enter a demo name"></label>
+                <label>Email address<input type="email" name="email" required placeholder="name@example.com"></label>
+                <label>Department
+                    <select name="department" required>
+                        <option value="">Choose a department</option>
+                        <option>General Medicine</option>
+                        <option>Paediatrics</option>
+                        <option>Maternal Health</option>
+                        <option>Diagnostics</option>
+                    </select>
+                </label>
+                <label>Preferred date<input type="date" name="preferredDate" required></label>
+                <label>Preferred time
+                    <select name="preferredTime" required>
+                        <option value="">Choose a time</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                    </select>
+                </label>
+                <button class="button button-primary" type="submit">Submit demo request</button>
+                <p class="form-feedback" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

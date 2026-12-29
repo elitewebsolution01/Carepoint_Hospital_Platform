@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient dashboard | CarePoint</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body class="dashboard-page">
+    <div id="site-header"></div>
+
+    <main class="section dashboard-main">
+        <div class="dashboard-heading">
+            <div>
+                <span class="eyebrow">PATIENT PORTAL</span>
+                <h1>Patient dashboard</h1>
+                <p class="muted">Welcome to your CarePoint demonstration workspace.</p>
+            </div>
+            <a href="login.html" class="button button-secondary">Switch portal</a>
+        </div>
+
+        <div class="dashboard-stats"><article class="dashboard-stat"><span>Appointments</span><strong>2</strong><small>Sample upcoming requests</small></article><article class="dashboard-stat"><span>Care documents</span><strong>4</strong><small>Demo documents</small></article><article class="dashboard-stat"><span>Messages</span><strong>1</strong><small>Sample notification</small></article><article class="dashboard-stat"><span>Profile</span><strong>Ready</strong><small>Demo profile status</small></article></div>
+
+        <div class="dashboard-panels">
+            <section class="dashboard-panel">
+                <h2>Quick actions</h2>
+                <div class="action-list">
+                    <a href="appointment.html">Request an appointment <span>→</span></a>
+                    <a href="services.html">View hospital services <span>→</span></a>
+                    <a href="contact.html">Contact the hospital <span>→</span></a>
+                </div>
+            </section>
+
+            <section class="dashboard-panel">
+                <h2>Recent activity</h2>
+                <div class="table-scroll">
+                    <table>
+                        <thead><tr><th>Activity</th><th>Details</th><th>Status</th></tr></thead>
+                        <tbody><tr><td>Appointment request</td><td>General Medicine</td><td><span class="status">Pending</span></td></tr><tr><td>Appointment request</td><td>Diagnostics</td><td><span class="status">Review</span></td></tr></tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+        <p class="small-note">All dashboard figures and records are sample information. This demo does not contain real patient data.</p>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>

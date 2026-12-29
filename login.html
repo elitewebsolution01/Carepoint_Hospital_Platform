@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login | CarePoint</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body>
+    <div id="site-header"></div>
+
+    <main class="login-page">
+        <form class="form-card login-card" id="login-form">
+            <span class="eyebrow">CAREPOINT PORTAL</span>
+            <h1>Portal sign in</h1>
+            <p class="muted">Choose a sample portal role to preview its dashboard.</p>
+
+            <label>Email address<input type="email" name="email" required placeholder="demo@example.com"></label>
+            <label>Password<input type="password" name="password" required placeholder="Any demo password"></label>
+            <label>Portal type
+                <select name="role">
+                    <option value="patient">Patient</option>
+                    <option value="doctor">Doctor / Staff</option>
+                    <option value="admin">Administrator</option>
+                </select>
+            </label>
+
+            <button class="button button-primary" type="submit">Open demo portal</button>
+            <p class="form-feedback" aria-live="polite"></p>
+            <p class="small-note">Demo only: no password is verified or stored. Never enter a real password here.</p>
+        </form>
+    </main>
+
+    <div id="site-footer"></div>
+</body>
+</html>
